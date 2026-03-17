@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Smart Inventory Management Platform</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Excel Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<h1>AI Smart Inventory Management Platform</h1>
+
+<div class="dashboard">
+
+<div class="card">
+<p>Total Products</p>
+<h2 id="totalProducts">0</h2>
+</div>
+
+<div class="card">
+<p>Total Inventory Units</p>
+<h2 id="totalStock">0</h2>
+</div>
+
+<div class="card">
+<p>Total Sales</p>
+<h2 id="totalSales">0</h2>
+</div>
+
+<div class="card">
+<p>Inventory Turnover</p>
+<h2 id="turnover">0</h2>
+</div>
+
+<div class="card">
+<p>Inventory Value</p>
+<h2 id="capital">0</h2>
+</div>
+
+</div>
+
+<div class="container">
+
+<div class="form">
+
+<h3>Add Product</h3>
+
+<input id="name" placeholder="Product Name">
+<input id="stock" type="number" placeholder="Quantity you want to order">
+<input id="threshold" type="number" placeholder="Reorder Level">
+<input id="price" type="number" placeholder="Cost per Unit">
+
+<button onclick="addProduct()">Add Product</button>
+
+<h3>Upload Inventory via Excel</h3>
+
+<input type="file" id="excelFile" accept=".xlsx,.xls">
+<button onclick="uploadExcel()">Upload Excel</button>
+
+<h3>Sales Date</h3>
+<input type="date" id="salesDate">
+
+</div>
+
+<div class="inventory">
+
+<h3>Inventory Table</h3>
+
+<table id="inventory">
+
+<tr>
+<th>Product</th>
+<th>Stock</th>
+<th>Reorder Level</th>
+<th>Sell Qty</th>
+<th>Sell</th>
+<th>Supplier Order</th>
+<th>Delete</th>
+<th>AI Recommendation</th>
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+<h3>Analytics Dashboard</h3>
+
+<label>Select Product for Analytics</label>
+
+<select id="productFilter" onchange="updateChart()">
+<option value="all">All Products</option>
+</select>
+
+<select id="viewMode" onchange="updateChart()">
+<option value="daily">Daily</option>
+<option value="weekly">Weekly</option>
+<option value="monthly">Monthly</option>
+</select>
+
+<canvas id="salesChart"></canvas>
+
+<h3>Product Detailed Report</h3>
+
+<table id="productReport">
+
+<tr>
+<th>Product</th>
+<th>Total Sales</th>
+<th>Current Stock</th>
+<th>Inventory Value</th>
+</tr>
+
+</table>
+
+<script src="script.js"></script>
+
+</body>
+</html>
